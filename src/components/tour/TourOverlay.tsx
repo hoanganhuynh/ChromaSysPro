@@ -47,6 +47,8 @@ function getTooltipStyle(spot: SpotRect | null, placement: string): CSSPropertie
       // Not enough space above → flip to bottom
       if (spot.y - TOOLTIP_GAP - EST_H < 8) {
         const top = spot.y + spot.h + TOOLTIP_GAP
+        // No room below either (element fills viewport) → center
+        if (top + EST_H > vp.h - 8) return centered
         return { position: 'fixed', top, left: centeredX, width: TOOLTIP_WIDTH }
       }
       return { position: 'fixed', bottom, left: centeredX, width: TOOLTIP_WIDTH }

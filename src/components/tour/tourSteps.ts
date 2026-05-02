@@ -93,7 +93,7 @@ export const TOUR_STEPS: TourStep[] = [
     title: 'Ma trận tương phản N×N',
     description:
       'Mỗi ô hiển thị tỉ lệ tương phản giữa một cặp màu fg (cột) và bg (hàng). Xanh = đạt AA/pass, đỏ = không đạt. Click vào ô để xem chi tiết. Dùng để quyết định màu chữ/nền hợp lệ.',
-    placement: 'top',
+    placement: 'center',
     appStep: 3,
   },
   {
