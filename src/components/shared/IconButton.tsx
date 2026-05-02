@@ -14,9 +14,9 @@ const SIZE_STYLES = {
 }
 
 const VARIANT_STYLES = {
-  ghost: 'hover:bg-white/8 text-[var(--color-text-2)] hover:text-[var(--color-text-1)]',
-  surface: 'bg-[var(--color-surface-2)] hover:bg-[var(--color-surface-3)] text-[var(--color-text-1)] border border-[var(--color-border)]',
-  accent: 'bg-[var(--color-accent-muted)] hover:bg-[var(--color-accent)] text-[var(--color-accent)] hover:text-white',
+  ghost: 'hover:bg-[var(--color-surface-2)] text-[var(--color-text-2)] hover:text-[var(--color-text-1)]',
+  surface: 'bg-[var(--color-surface-2)] hover:bg-[var(--color-surface-3)] text-[var(--color-text-1)] shadow-border',
+  accent: 'bg-[var(--color-accent-muted)] hover:bg-[var(--color-accent)] text-[var(--color-text-1)] hover:text-white',
 }
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
@@ -26,7 +26,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] disabled:opacity-40',
+        'inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-[#0072f5] disabled:opacity-40',
         SIZE_STYLES[size],
         VARIANT_STYLES[variant],
         className

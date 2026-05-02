@@ -21,7 +21,7 @@ export function Tooltip({ content, children, placement = 'top', className }: Too
       {visible && (
         <span
           className={cn(
-            'pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-[var(--color-surface-3)] px-2.5 py-1 text-xs text-[var(--color-text-1)] shadow-lg',
+            'pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#171717] px-2.5 py-1 text-xs text-white shadow-lg',
             placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
           )}
         >

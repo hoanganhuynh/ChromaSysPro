@@ -204,7 +204,7 @@ export function TourOverlay() {
                 y={spotRect.y}
                 width={spotRect.w}
                 height={spotRect.h}
-                rx={14}
+                rx={10}
                 fill="black"
               />
             )}
@@ -213,7 +213,7 @@ export function TourOverlay() {
         <rect
           width={svgW}
           height={svgH}
-          fill="rgba(5, 5, 12, 0.78)"
+          fill="rgba(0, 0, 0, 0.5)"
           mask="url(#tour-mask)"
         />
       </svg>
@@ -228,8 +228,8 @@ export function TourOverlay() {
             top: spotRect.y,
             width: spotRect.w,
             height: spotRect.h,
-            borderRadius: 14,
-            border: '2px solid rgba(124, 106, 248, 0.9)',
+            borderRadius: 10,
+            border: '2px solid rgba(23, 23, 23, 0.8)',
             zIndex: 9991,
             pointerEvents: 'none',
           }}
@@ -250,10 +250,10 @@ export function TourOverlay() {
       {/* Tooltip card */}
       <div
         style={{ ...tooltipStyle, zIndex: 9999 }}
-        className="rounded-2xl border border-white/10 bg-[var(--color-surface-1)] shadow-2xl"
+        className="rounded-xl bg-white card-shadow"
       >
         {/* Progress bar */}
-        <div className="relative h-1 w-full overflow-hidden rounded-t-2xl bg-white/5">
+        <div className="relative h-1 w-full overflow-hidden rounded-t-xl bg-[var(--color-border)]">
           <div
             className="absolute left-0 top-0 h-full rounded-full bg-[var(--color-accent)] transition-all duration-500"
             style={{ width: `${((stepIndex + 1) / TOUR_STEPS.length) * 100}%` }}
@@ -264,7 +264,7 @@ export function TourOverlay() {
           {/* Header row */}
           <div className="mb-3 flex items-start justify-between gap-3">
             <div className="flex items-center gap-2">
-              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--color-accent-muted)] text-[10px] font-bold text-[var(--color-accent)]">
+              <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--color-accent)] text-[10px] font-bold text-white">
                 {stepIndex + 1}
               </span>
               <span className="text-[10px] text-[var(--color-text-3)]">
@@ -273,15 +273,15 @@ export function TourOverlay() {
             </div>
             <button
               onClick={handleSkip}
-              className="shrink-0 text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text-1)]"
-              title="Bỏ qua tour"
+              className="shrink-0 text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text-1)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
+              title="Skip tour"
             >
               <X size={14} />
             </button>
           </div>
 
           {/* Content */}
-          <h3 className="mb-2 text-sm font-bold leading-snug text-[var(--color-text-1)]">
+          <h3 className="mb-2 text-sm font-semibold leading-snug text-[var(--color-text-1)]">
             {step.title}
           </h3>
           <p className="text-xs leading-relaxed text-[var(--color-text-2)]">
@@ -293,29 +293,29 @@ export function TourOverlay() {
             {!isFirst ? (
               <button
                 onClick={handleBack}
-                className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--color-text-2)] transition-colors hover:bg-white/5 hover:text-[var(--color-text-1)]"
+                className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-[var(--color-text-2)] transition-colors hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-1)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
               >
                 <ChevronLeft size={14} />
-                Trước
+                Back
               </button>
             ) : (
               <button
                 onClick={handleSkip}
-                className="text-xs text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text-2)]"
+                className="text-xs text-[var(--color-text-3)] transition-colors hover:text-[var(--color-text-2)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
               >
-                Bỏ qua
+                Skip
               </button>
             )}
 
             <button
               onClick={handleNext}
-              className="flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+              className="flex items-center gap-1.5 rounded-lg bg-[var(--color-accent)] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
             >
               {isLast ? (
-                'Hoàn tất 🎉'
+                'Done'
               ) : (
                 <>
-                  Tiếp
+                  Next
                   <ChevronRight size={14} />
                 </>
               )}

@@ -34,10 +34,10 @@ export function Modal({ isOpen, onClose, title, children, size = 'lg', className
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       onClick={e => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" />
       <div
         className={cn(
-          'relative z-10 w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-1)] shadow-2xl',
+          'relative z-10 w-full rounded-xl border-0 bg-white card-shadow',
           SIZE_STYLES[size],
           className
         )}

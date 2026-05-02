@@ -43,12 +43,12 @@ export function Step1Panel() {
   }
 
   return (
-    <div className="flex h-full flex-col gap-6 overflow-y-auto p-6">
+    <div className="flex h-full flex-col gap-5 overflow-y-auto p-4 sm:p-6">
       {/* Controls */}
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-5">
         {/* Base colors */}
-        <div className="flex flex-col gap-3" data-tour="base-colors">
-          <h3 className="text-sm font-semibold text-[var(--color-text-1)]">Base Colors</h3>
+        <div className="flex flex-col gap-2" data-tour="base-colors">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-3)]">Base Colors</h3>
           <div className="flex flex-col gap-2">
             {baseColors.map((hex, i) => (
               <div key={i} className="flex items-center gap-2">
@@ -63,7 +63,7 @@ export function Step1Panel() {
             {baseColors.length < 3 && (
               <button
                 onClick={addBaseColor}
-                className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--color-border)] px-3 py-2 text-sm text-[var(--color-text-3)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--color-border)] px-3 py-2 text-sm text-[var(--color-text-3)] transition-colors hover:border-[var(--color-text-2)] hover:text-[var(--color-text-2)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
               >
                 <Plus size={14} />
                 Add color
@@ -73,17 +73,17 @@ export function Step1Panel() {
         </div>
 
         {/* Harmony rule */}
-        <div className="flex flex-col gap-3" data-tour="harmony-rule">
-          <h3 className="text-sm font-semibold text-[var(--color-text-1)]">Harmony Rule</h3>
+        <div className="flex flex-col gap-2" data-tour="harmony-rule">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-3)]">Harmony Rule</h3>
           <div className="flex flex-wrap gap-2">
             {HARMONY_RULES.map(rule => (
               <button
                 key={rule.value}
                 onClick={() => setHarmonyRule(rule.value)}
-                className={`rounded-lg border px-3 py-2 text-left transition-all ${
+                className={`rounded-lg border-0 px-3 py-2 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#0072f5] ${
                   harmonyRule === rule.value
-                    ? 'border-[var(--color-accent)] bg-[var(--color-accent-muted)] text-[var(--color-accent)]'
-                    : 'border-[var(--color-border)] text-[var(--color-text-2)] hover:border-white/20 hover:text-[var(--color-text-1)]'
+                    ? 'bg-[var(--color-accent)] text-white shadow-none'
+                    : 'shadow-border bg-white text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-1)]'
                 }`}
               >
                 <span className="block text-sm font-medium">{rule.label}</span>
@@ -95,21 +95,21 @@ export function Step1Panel() {
       </div>
 
       {/* Generate / Shuffle buttons */}
-      <div className="flex gap-3">
+      <div className="flex gap-2.5">
         <button
           data-tour="generate-btn"
           onClick={handleGenerate}
-          className="flex items-center gap-2 rounded-xl bg-[var(--color-accent)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+          className="flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
         >
-          <Wand2 size={16} />
+          <Wand2 size={15} />
           Generate Palette
         </button>
         {palette.length > 0 && (
           <button
             onClick={shufflePalette}
-            className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] px-5 py-2.5 text-sm font-semibold text-[var(--color-text-1)] transition-colors hover:bg-white/5"
+            className="flex items-center gap-2 rounded-lg border-0 shadow-border bg-white px-4 py-2 text-sm font-semibold text-[var(--color-text-1)] transition-colors hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
           >
-            <Shuffle size={16} />
+            <Shuffle size={15} />
             Shuffle
           </button>
         )}
@@ -119,12 +119,12 @@ export function Step1Panel() {
       {palette.length > 0 && (
         <>
           <div>
-            <h3 className="mb-3 text-sm font-semibold text-[var(--color-text-1)]">
+            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-3)]">
               Generated Palette ({palette.length} colors)
             </h3>
             <div
               data-tour="palette-grid"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+              className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
             >
               {palette.map(color => (
                 <div key={color.id}>
@@ -140,7 +140,7 @@ export function Step1Panel() {
                     onSelect={id => setEditingId(id === editingId ? null : id)}
                   />
                   {editingId === color.id && (
-                    <div className="mt-1 rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-2)] p-2">
+                    <div className="mt-1 rounded-lg shadow-border bg-white p-2">
                       <ColorPicker
                         value={color.hex}
                         onChange={hex => updateColor(color.id, hex)}
@@ -149,7 +149,7 @@ export function Step1Panel() {
                         type="text"
                         value={color.label}
                         onChange={e => setColorLabel(color.id, e.target.value)}
-                        className="mt-1 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface-3)] px-2 py-1 text-xs text-[var(--color-text-1)] outline-none focus:border-[var(--color-accent)]"
+                        className="mt-1 w-full rounded border border-[var(--color-border)] bg-[var(--color-surface-3)] px-2 py-1 text-xs text-[var(--color-text-1)] outline-none focus:border-[var(--color-text-2)]"
                         placeholder="Label"
                       />
                     </div>
@@ -162,10 +162,10 @@ export function Step1Panel() {
           <div className="flex justify-end">
             <button
               onClick={handleContinue}
-              className="flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-500"
+              className="flex items-center gap-2 rounded-lg bg-[#0070f3] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0065d9] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
             >
               Continue to Harmony Check
-              <ChevronRight size={16} />
+              <ChevronRight size={15} />
             </button>
           </div>
         </>

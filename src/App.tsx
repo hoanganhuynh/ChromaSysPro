@@ -34,7 +34,10 @@ export function App() {
       <Header />
 
       {/* Step navigation */}
-      <div className="shrink-0 border-b border-[var(--color-border)] px-4">
+      <div
+        className="shrink-0 border-b-0 px-3 sm:px-4"
+        style={{ boxShadow: 'rgba(0,0,0,0.08) 0px -1px 0px 0px inset' }}
+      >
         <StepNav />
       </div>
 

@@ -17,18 +17,21 @@ export function Header() {
   const issueCount = useColorStore(s => s.harmonyIssues.length)
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-4">
-      <div className="flex items-center gap-3">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-pink-500">
-          <Palette size={16} className="text-white" />
+    <header
+      className="flex h-12 shrink-0 items-center justify-between bg-[var(--color-canvas)] px-3 sm:px-4"
+      style={{ boxShadow: 'rgba(0,0,0,0.08) 0px -1px 0px 0px inset' }}
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-pink-500">
+          <Palette size={14} className="text-white" />
         </div>
-        <div>
-          <span className="text-sm font-bold text-[var(--color-text-1)]">ChromaSys Pro</span>
+        <div className="flex items-center gap-2">
+          <span className="text-sm font-semibold tracking-tight text-[var(--color-text-1)]">ChromaSys Pro</span>
           {paletteTotal > 0 && (
-            <span className="ml-2 text-xs text-[var(--color-text-3)]">
+            <span className="inline-flex items-center gap-1 rounded-full shadow-border px-2 py-0.5 text-xs text-[var(--color-text-3)]">
               {paletteTotal} colors
               {issueCount > 0 && (
-                <span className="ml-1 text-red-400">· {issueCount} issues</span>
+                <span className="text-[#e00]">· {issueCount} issues</span>
               )}
             </span>
           )}
@@ -69,7 +72,7 @@ export function Header() {
         <button
           data-tour="header-export"
           onClick={openExport}
-          className="ml-2 flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-3.5 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)]"
+          className="ml-2 flex items-center gap-2 rounded-lg bg-[var(--color-accent)] px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-accent-hover)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
         >
           <Download size={14} />
           <span className="hidden sm:inline">Export</span>

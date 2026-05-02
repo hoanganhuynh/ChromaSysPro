@@ -35,7 +35,7 @@ function ContrastCell({
 }) {
   if (!result) {
     return (
-      <td className="border border-[var(--color-border-subtle)] bg-[var(--color-surface-3)] p-1 text-center">
+      <td className="border border-[var(--color-border)] bg-[var(--color-surface-3)] p-1 text-center">
         <div className="h-12 w-12" />
       </td>
     )
@@ -53,8 +53,8 @@ function ContrastCell({
 
   return (
     <td
-      className={`cursor-pointer border border-[var(--color-border-subtle)] p-1 transition-all hover:scale-105 hover:z-10 relative ${
-        isSelected ? 'ring-2 ring-[var(--color-accent)] z-20' : ''
+      className={`cursor-pointer border border-[var(--color-border)] p-1 transition-all hover:scale-105 hover:z-10 relative ${
+        isSelected ? 'ring-2 ring-[#171717] z-20' : ''
       }`}
       onClick={onClick}
     >
@@ -67,7 +67,7 @@ function ContrastCell({
         </span>
         <span
           className={`rounded px-1 text-[8px] font-semibold ${
-            passes ? 'bg-green-500/30' : 'bg-red-500/30'
+            passes ? 'bg-[#0070f3]/20' : 'bg-[#e00]/20'
           }`}
         >
           {label}
@@ -114,19 +114,19 @@ export function Step3Panel() {
   ).length
 
   return (
-    <div className="flex h-full flex-col gap-4 overflow-hidden p-6">
+    <div className="flex h-full flex-col gap-4 overflow-hidden p-4 sm:p-6">
       {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3" data-tour="contrast-controls">
+      <div className="flex flex-wrap items-center gap-2.5" data-tour="contrast-controls">
         {/* Mode toggle */}
-        <div className="flex rounded-lg border border-[var(--color-border)] overflow-hidden">
+        <div className="flex rounded-lg shadow-border border-0 overflow-hidden">
           {(['wcag', 'apca'] as const).map(m => (
             <button
               key={m}
               onClick={() => setContrastMode(m)}
-              className={`px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-[#0072f5] ${
                 contrastMode === m
                   ? 'bg-[var(--color-accent)] text-white'
-                  : 'text-[var(--color-text-2)] hover:bg-white/5'
+                  : 'text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)]'
               }`}
             >
               {m.toUpperCase()}
@@ -135,15 +135,15 @@ export function Step3Panel() {
         </div>
 
         {/* Text size */}
-        <div className="flex rounded-lg border border-[var(--color-border)] overflow-hidden">
+        <div className="flex rounded-lg shadow-border border-0 overflow-hidden">
           {(['normal', 'large'] as const).map(s => (
             <button
               key={s}
               onClick={() => setTextSizeContext(s)}
-              className={`px-3 py-1.5 text-xs font-semibold transition-colors capitalize ${
+              className={`px-3 py-1.5 text-xs font-semibold transition-colors capitalize focus-visible:outline-2 focus-visible:outline-[#0072f5] ${
                 textSizeContext === s
                   ? 'bg-[var(--color-surface-3)] text-[var(--color-text-1)]'
-                  : 'text-[var(--color-text-2)] hover:bg-white/5'
+                  : 'text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)]'
               }`}
             >
               {s}
@@ -154,15 +154,15 @@ export function Step3Panel() {
         {/* Vision simulator */}
         <div className="flex items-center gap-1" data-tour="vision-mode">
           <Eye size={14} className="text-[var(--color-text-3)]" />
-          <div className="flex rounded-lg border border-[var(--color-border)] overflow-hidden">
+          <div className="flex rounded-lg shadow-border border-0 overflow-hidden">
             {VISION_MODES.map(vm => (
               <button
                 key={vm.value}
                 onClick={() => setVisionMode(vm.value)}
-                className={`px-2.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-[#0072f5] ${
                   visionMode === vm.value
                     ? 'bg-[var(--color-surface-3)] text-[var(--color-text-1)]'
-                    : 'text-[var(--color-text-3)] hover:bg-white/5'
+                    : 'text-[var(--color-text-3)] hover:bg-[var(--color-surface-2)]'
                 }`}
               >
                 {vm.label}
@@ -173,19 +173,19 @@ export function Step3Panel() {
 
         <button
           onClick={computeContrastMatrix}
-          className="flex items-center gap-1.5 rounded-lg border border-[var(--color-border)] px-3 py-1.5 text-xs font-semibold text-[var(--color-text-2)] transition-colors hover:bg-white/5"
+          className="flex items-center gap-1.5 rounded-lg border-0 shadow-border bg-white px-3 py-1.5 text-xs font-semibold text-[var(--color-text-2)] transition-colors hover:bg-[var(--color-surface-2)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
         >
           <RefreshCw size={12} />
           Refresh
         </button>
 
-        <span className={`ml-auto text-xs ${failingCount > 0 ? 'text-red-400' : 'text-green-400'}`}>
+        <span className={`ml-auto text-xs ${failingCount > 0 ? 'text-[#e00]' : 'text-[#0070f3]'}`}>
           {failingCount > 0 ? `${failingCount} failing pairs` : 'All pairs pass'}
         </span>
       </div>
 
       {/* Contrast matrix */}
-      <div data-tour="contrast-matrix" className="flex-1 overflow-auto rounded-xl border border-[var(--color-border)]">
+      <div data-tour="contrast-matrix" className="flex-1 overflow-auto rounded-lg shadow-border border-0">
         <table className="border-collapse">
           <thead>
             <tr>
@@ -252,7 +252,7 @@ export function Step3Panel() {
         const bg = palette.find(c => c.id === selectedPair.bgId)
         if (!r || !fg || !bg) return null
         return (
-          <div className="flex items-center gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-2)] p-4">
+          <div className="flex items-center gap-4 rounded-lg shadow-border border-0 bg-white p-4">
             <div
               className="flex h-16 w-24 shrink-0 items-center justify-center rounded-lg text-sm font-bold"
               style={{ backgroundColor: bg.hex, color: fg.hex }}
@@ -281,10 +281,10 @@ export function Step3Panel() {
       <div className="flex justify-end">
         <button
           onClick={handleContinue}
-          className="flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-green-500"
+          className="flex items-center gap-2 rounded-lg bg-[#0070f3] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0065d9] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
         >
           Continue to Role Assignment
-          <ChevronRight size={16} />
+          <ChevronRight size={15} />
         </button>
       </div>
     </div>

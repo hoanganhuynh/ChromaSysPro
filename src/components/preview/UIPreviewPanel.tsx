@@ -99,7 +99,7 @@ function MockCards() {
       {['Feature One', 'Feature Two', 'Feature Three'].map((title, i) => (
         <div
           key={i}
-          className="rounded-xl p-4"
+          className="rounded-lg p-4"
           style={{ backgroundColor: 'var(--preview-surface)' }}
         >
           <div
@@ -173,25 +173,28 @@ export function UIPreviewPanel() {
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={togglePreview} />
-      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] shadow-2xl">
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm" onClick={togglePreview} />
+      <div className="relative z-10 w-full max-w-2xl overflow-hidden rounded-xl bg-white card-shadow">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-3">
           <h2 className="text-sm font-semibold text-[var(--color-text-1)]">
             Live UI Preview
             {visionMode !== 'normal' && (
-              <span className="ml-2 text-xs text-[var(--color-accent)]">
+              <span className="ml-2 text-xs text-[var(--color-text-2)]">
                 ({visionMode})
               </span>
             )}
           </h2>
-          <button onClick={togglePreview} className="text-[var(--color-text-3)] hover:text-[var(--color-text-1)]">
+          <button
+            onClick={togglePreview}
+            className="text-[var(--color-text-3)] hover:text-[var(--color-text-1)] focus-visible:outline-2 focus-visible:outline-[#0072f5]"
+          >
             <X size={16} />
           </button>
         </div>
 
         <div
           style={{ ...cssVars, filter: filterStyle !== 'none' ? filterStyle : undefined }}
-          className="overflow-hidden rounded-b-2xl"
+          className="overflow-hidden rounded-b-xl"
         >
           <MockNavbar />
           <MockHero />

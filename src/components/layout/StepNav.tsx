@@ -28,39 +28,39 @@ export function StepNav() {
               onClick={() => isReachable && setStep(step.n)}
               disabled={!isReachable}
               className={cn(
-                'flex items-center gap-3 rounded-xl px-4 py-3 transition-all',
+                'flex items-center gap-2.5 rounded-lg px-3 py-2.5 transition-all focus-visible:outline-2 focus-visible:outline-[#0072f5]',
                 isCurrent
-                  ? 'bg-[var(--color-accent-muted)] text-[var(--color-accent)]'
+                  ? 'bg-[var(--color-surface-3)] text-[var(--color-text-1)]'
                   : isComplete
-                  ? 'text-green-400 hover:bg-white/5'
+                  ? 'text-[#0070f3] hover:bg-[var(--color-surface-2)]'
                   : isReachable
-                  ? 'text-[var(--color-text-2)] hover:bg-white/5 hover:text-[var(--color-text-1)]'
+                  ? 'text-[var(--color-text-2)] hover:bg-[var(--color-surface-2)] hover:text-[var(--color-text-1)]'
                   : 'cursor-not-allowed text-[var(--color-text-3)]'
               )}
             >
               <span
                 className={cn(
-                  'flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold',
+                  'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold',
                   isCurrent
                     ? 'bg-[var(--color-accent)] text-white'
                     : isComplete
-                    ? 'bg-green-500/20 text-green-400'
-                    : 'bg-[var(--color-surface-3)] text-[var(--color-text-2)]'
+                    ? 'bg-[#0070f3]/10 text-[#0070f3]'
+                    : 'bg-[var(--color-surface-3)] text-[var(--color-text-3)]'
                 )}
               >
-                {isComplete ? <Check size={12} /> : step.n}
+                {isComplete ? <Check size={11} /> : step.n}
               </span>
               <span className="hidden sm:block">
-                <span className="block text-sm font-semibold leading-tight">{step.label}</span>
-                <span className="block text-xs opacity-60">{step.desc}</span>
+                <span className="block text-xs font-medium leading-tight">{step.label}</span>
+                <span className="hidden md:block text-[10px] opacity-60">{step.desc}</span>
               </span>
             </button>
 
             {i < STEPS.length - 1 && (
               <div
                 className={cn(
-                  'mx-1 h-px w-8',
-                  completedSteps.includes(step.n) ? 'bg-green-500/40' : 'bg-[var(--color-border)]'
+                  'mx-1 h-px w-6',
+                  completedSteps.includes(step.n) ? 'bg-[#0070f3]/30' : 'bg-[var(--color-border)]'
                 )}
               />
             )}

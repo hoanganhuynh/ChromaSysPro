@@ -55,12 +55,12 @@ export function ColorSwatch({
   return (
     <div
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded-xl border-2 transition-all',
+        'group relative flex flex-col overflow-hidden rounded-lg bg-white transition-all',
         isSelected
-          ? 'border-[var(--color-accent)] ring-2 ring-[var(--color-accent)]/30'
+          ? 'shadow-[0_0_0_2px_#171717]'
           : hasIssue
-          ? 'border-red-500/50'
-          : 'border-transparent hover:border-white/20',
+          ? 'shadow-[0_0_0_2px_#e00]'
+          : 'shadow-border hover:shadow-[0_0_0_1.5px_rgba(0,0,0,0.15)]',
         onSelect ? 'cursor-pointer' : '',
         className
       )}
@@ -75,7 +75,7 @@ export function ColorSwatch({
       >
         {/* Issue indicator */}
         {hasIssue && (
-          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 shadow-sm" />
+          <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-[#e00] shadow-sm" />
         )}
 
         {/* Lock indicator */}
@@ -143,7 +143,7 @@ export function ColorSwatch({
             {color.hex.toUpperCase()}
           </p>
           {showRole && color.role !== 'unassigned' && (
-            <p className={cn('truncate text-[var(--color-accent)]', styles.text)}>
+            <p className={cn('truncate text-[var(--color-text-2)]', styles.text)}>
               {ROLE_LABELS[color.role]}
             </p>
           )}
